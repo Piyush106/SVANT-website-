@@ -133,10 +133,37 @@ See `CLAUDE_CODE_PROMPT.md` §11 ("What 'done' looks like") and the **OUTSTANDIN
 
 | Phase | Deliverable | Status |
 |---|---|---|
-| 0 | Scaffold, tokens, asset sync, route stubs | **✓ this commit** |
-| 1 | Design system primitives + sections | pending |
-| 2 | Homepage port from `_reference/index.html` | pending |
-| 3 | About · Founders · UDDAN/UTTHAN/PEHCHAN + sub-pages | pending |
-| 4 | Impact · Case studies · Clients · Press | pending |
-| 5 | Insights migration · Get-involved · Careers · Contact form | pending |
-| 6 | Lighthouse polish, deployment, handoff doc | pending |
+| 0 | Scaffold, tokens, asset sync, route stubs | ✓ |
+| 1 | Design system primitives + sections | ✓ |
+| 2 | Homepage port from `_reference/index.html` | ✓ |
+| 3 | About · Founders · UDDAN/UTTHAN/PEHCHAN + sub-pages | ✓ |
+| 4 | Impact · Case studies · Clients · Press | ✓ |
+| 5 | Insights migration · Get-involved · Careers · Contact form | ✓ |
+| 6 | Sitemap · Robots · OG image · Legal · Final docs | ✓ |
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` and fill in real values. Never commit `.env.local`.
+
+- `RESEND_API_KEY` — Required for the contact form to send email. Without it, the form returns a clear "service not configured" message and falls back to the listed phone/email channels.
+- `RESEND_FROM_EMAIL` — Optional. Defaults to `SVANT website <noreply@svantindia.org.in>`. Must be a verified sender on Resend.
+- `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` — Optional. Set to enable Plausible analytics.
+
+## SEO surfaces
+
+- `app/sitemap.ts` — Auto-generated from all static routes + dynamic case study, insight and career slugs. Served at `/sitemap.xml`.
+- `app/robots.ts` — Allows all crawlers; disallows `/styleguide` and `/api/*`. Served at `/robots.txt`.
+- `app/opengraph-image.tsx` — Edge-rendered OG fallback image at 1200×630, used by every page that doesn't define its own.
+- Every page exports `Metadata` via `pageMetadata()` in `lib/seo.ts` — consistent OG/Twitter cards and canonical URLs.
+- NGO JSON-LD is injected into the root layout so every page advertises the organisation schema.
+
+## Deployment
+
+The scaffold is host-agnostic. To deploy:
+
+1. Set the env vars above on your host.
+2. `pnpm install && pnpm build` — builds 41 routes, the OG image, and a sitemap.
+3. Host the `.next` output. `pnpm start` serves it. For Vercel: `vercel deploy` works without changes.
+4. Point `svantindia.org.in` DNS at the host.
+5. Verify `https://svantindia.org.in/sitemap.xml` and `/robots.txt`.
+6. Submit the sitemap in Google Search Console.
