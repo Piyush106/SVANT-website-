@@ -19,7 +19,7 @@ export function RouteStub({
   description,
 }: RouteStubProps) {
   return (
-    <main className="mx-auto max-w-site px-4 py-24 md:px-8 md:py-40">
+    <main id="main" className="mx-auto max-w-site px-4 py-24 md:px-8 md:py-40">
       <p className="font-mono text-eyebrow uppercase text-maroon">{eyebrow}</p>
       <h1 className="mt-6 max-w-3xl font-display text-display-md font-light text-ink accent-italic">
         {title}

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="mx-auto max-w-site px-4 py-32 md:px-8 md:py-48">
+    <main id="main" className="mx-auto max-w-site px-4 py-32 md:px-8 md:py-48">
       <p className="font-mono text-eyebrow uppercase text-maroon">404 · Page not found</p>
       <h1 className="mt-6 max-w-2xl font-display text-display-md font-light text-ink accent-italic">
         The page you sought may have moved, retired, or never existed.

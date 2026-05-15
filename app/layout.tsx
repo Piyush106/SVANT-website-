@@ -3,6 +3,8 @@ import { Fraunces, Newsreader, JetBrains_Mono } from "next/font/google";
 import { cn } from "@/lib/cn";
 import { ngoJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { SiteHeader } from "@/components/sections/SiteHeader";
+import { SiteFooter } from "@/components/sections/SiteFooter";
 import "./globals.css";
 
 // Editorial display serif — variable font with optical-size and SOFT axes.
@@ -85,7 +87,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ngoJsonLd()) }}
         />
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );
