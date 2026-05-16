@@ -8,9 +8,12 @@ import { SectionHead } from "@/components/ui/Aside";
 import { Prose } from "@/components/ui/Prose";
 import { CaseCard } from "@/components/ui/CaseCard";
 import { LogoGrid, ProsePartnerList } from "@/components/ui/LogoTile";
+import { HeroBanner } from "@/components/ui/HeroBanner";
 import { CTABand } from "@/components/sections/CTABand";
+import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import { caseStudyBySlug } from "@/data/cases";
 import { partnersByCategory } from "@/data/partners";
+import { corporateWorkshopStrip, ucmpCreative } from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "UCMP — UDDAN Corporate Mentorship Programme",
@@ -44,6 +47,18 @@ export default function UCMPPage() {
           },
         ]}
       />
+
+      {/* UCMP brand creative */}
+      <Section background="paper" rhythm="tight">
+        <HeroBanner
+          src={ucmpCreative.src}
+          alt={ucmpCreative.alt}
+          aspect="16/9"
+          caption={ucmpCreative.caption}
+          meta="Corporate / PSU programme · 2017-onward"
+          priority
+        />
+      </Section>
 
       <Section>
         <div className="grid gap-14 md:grid-cols-[1fr_1.4fr] md:gap-20">
@@ -164,6 +179,17 @@ export default function UCMPPage() {
         <LogoGrid partners={partnersByCategory("corporate")} />
         <ProsePartnerList partners={partnersByCategory("corporate")} className="mt-8" />
       </Section>
+
+      <FieldNotesBand
+        photos={corporateWorkshopStrip}
+        background="paper-warm"
+        title={
+          <>
+            PSU and corporate sessions <em>in delivery</em>.
+          </>
+        }
+        aside="Photographs from UCMP engagements — PSU training rooms, plant-floor workshops, behavioural-management sessions."
+      />
 
       <CTABand
         eyebrow="Talk to us about a UCMP engagement"

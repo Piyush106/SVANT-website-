@@ -8,7 +8,10 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Aside, SectionHead } from "@/components/ui/Aside";
 import { Prose } from "@/components/ui/Prose";
 import { Button } from "@/components/ui/Button";
+import { HeroBanner } from "@/components/ui/HeroBanner";
 import { CTABand } from "@/components/sections/CTABand";
+import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
+import { upcatCreative, upcatStrip } from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "UPCAT — Personality-Based Career Assessment",
@@ -36,6 +39,18 @@ export default function UPCATPage() {
           { label: "Counsellor", value: "Ph.D. IIT Kanpur · 30+ years" },
         ]}
       />
+
+      {/* UPCAT brand creative */}
+      <Section background="paper" rhythm="tight">
+        <HeroBanner
+          src={upcatCreative.src}
+          alt={upcatCreative.alt}
+          aspect="16/9"
+          caption={upcatCreative.caption}
+          meta="UPCAT · 1st time in India · 300+ careers"
+          priority
+        />
+      </Section>
 
       {/* The format */}
       <Section>
@@ -193,6 +208,18 @@ export default function UPCATPage() {
           </div>
         </div>
       </Section>
+
+      <FieldNotesBand
+        photos={upcatStrip}
+        background="paper-warm"
+        eyebrow="UPCAT counselling · in delivery"
+        title={
+          <>
+            Twenty minutes per student. <em>Three hundred careers</em>.
+          </>
+        }
+        aside="Photographs from UPCAT counselling sessions — career discussions with Class 9-12 students, parent-counsellor meetings, and school cohort engagements."
+      />
 
       <CTABand
         eyebrow="UPCAT for your child or your school"

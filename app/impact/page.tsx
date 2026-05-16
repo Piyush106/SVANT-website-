@@ -8,10 +8,12 @@ import { Aside, SectionHead } from "@/components/ui/Aside";
 import { Prose } from "@/components/ui/Prose";
 import { ImpactBand } from "@/components/sections/ImpactBand";
 import { CTABand } from "@/components/sections/CTABand";
+import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import {
   homepageImpactStats,
   impactPageAdditional,
 } from "@/data/impact";
+import { impactStrip } from "@/data/photos";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -123,6 +125,18 @@ export default function ImpactPage() {
             Behind the headline: <em>where the work happened</em>.
           </>
         }
+      />
+
+      <FieldNotesBand
+        photos={impactStrip}
+        background="paper-warm"
+        eyebrow="What 22,000+ looks like"
+        title={
+          <>
+            Five photographs from <em>22,000+ training hours</em>.
+          </>
+        }
+        aside="A sample from the SVANT photo archive — schools, colleges, PSUs, government departments, and community settings."
       />
 
       {/* State-by-state */}

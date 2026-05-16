@@ -8,7 +8,9 @@ import { Aside, SectionHead } from "@/components/ui/Aside";
 import { Prose } from "@/components/ui/Prose";
 import { CaseCard } from "@/components/ui/CaseCard";
 import { CTABand } from "@/components/sections/CTABand";
+import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import { caseStudyBySlug } from "@/data/cases";
+import { ladoStrip } from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "LADO — Rural Women Self-Employment Initiative",
@@ -144,6 +146,18 @@ export default function LadoPage() {
           ))}
         </ol>
       </Section>
+
+      <FieldNotesBand
+        photos={ladoStrip}
+        background="paper-warm"
+        eyebrow="LADO · in the field"
+        title={
+          <>
+            <em>Rural community</em> work.
+          </>
+        }
+        aside="Photographs from LADO field engagements across UP-East, Bihar and Rajasthan — community gatherings, SHG sessions and women-led economic groundwork."
+      />
 
       <CTABand
         eyebrow="Seed a LADO chapter in your district"

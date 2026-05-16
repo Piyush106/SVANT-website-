@@ -7,8 +7,11 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Aside, SectionHead } from "@/components/ui/Aside";
 import { Prose } from "@/components/ui/Prose";
 import { InsightCard } from "@/components/ui/InsightCard";
+import { HeroBanner } from "@/components/ui/HeroBanner";
 import { CTABand } from "@/components/sections/CTABand";
+import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import { insights } from "@/data/insights";
+import { pageHeroImages, pehchanStrip } from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "PEHCHAN — Environment & Dairy Management",
@@ -45,6 +48,18 @@ export default function PehchanPage() {
           { label: "Research lead", value: "Dr. R.B. Dubey" },
         ]}
       />
+
+      {/* PEHCHAN hero */}
+      <Section background="paper" rhythm="tight">
+        <HeroBanner
+          src={pageHeroImages.pehchan}
+          alt="PEHCHAN · Environment, dairy and applied research"
+          aspect="21/9"
+          caption="PEHCHAN · environment + dairy + research"
+          meta="Organic farming · RWH · Herbal · Dairy"
+          priority
+        />
+      </Section>
 
       <Section>
         <div className="grid gap-14 md:grid-cols-[1fr_1.4fr] md:gap-20">
@@ -174,6 +189,17 @@ export default function PehchanPage() {
           </Prose>
         </div>
       </Section>
+
+      <FieldNotesBand
+        photos={pehchanStrip}
+        eyebrow="PEHCHAN · in the field"
+        title={
+          <>
+            Rural environment and dairy <em>work in progress</em>.
+          </>
+        }
+        aside="Photographs from PEHCHAN field engagements — organic farming demonstrations, dairy partnership activity, and rural environmental programmes."
+      />
 
       <CTABand
         eyebrow="Collaborate with PEHCHAN"

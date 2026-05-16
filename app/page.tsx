@@ -10,8 +10,10 @@ import { CaseStudiesBand } from "@/components/sections/CaseStudiesBand";
 import { AwardsBand } from "@/components/sections/AwardsBand";
 import { InsightsBand } from "@/components/sections/InsightsBand";
 import { CTABand } from "@/components/sections/CTABand";
+import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import { homepageImpactStats } from "@/data/impact";
 import { timeline } from "@/data/timeline";
+import { homepageWorkshopStrip } from "@/data/photos";
 
 /**
  * SVANT India homepage — full editorial composition.
@@ -29,6 +31,15 @@ export default function HomePage() {
       <ImpactBand stats={homepageImpactStats} />
       <FoundersSection />
       <TimelineSection entries={timeline} />
+      <FieldNotesBand
+        photos={homepageWorkshopStrip}
+        title={
+          <>
+            What 22,000+ <em>actually looks like</em>.
+          </>
+        }
+        aside="Real sessions, real photographs — from school classrooms, college halls, PSU training rooms, and rural community centres across UP-East, Bihar, Jharkhand, Delhi and Rajasthan."
+      />
       <ClientsDirectory />
       <CaseStudiesBand />
       <AwardsBand />

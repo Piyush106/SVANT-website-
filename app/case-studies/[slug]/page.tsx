@@ -10,9 +10,12 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SectionHead } from "@/components/ui/Aside";
 import { Prose } from "@/components/ui/Prose";
 import { CaseCard } from "@/components/ui/CaseCard";
+import { HeroBanner } from "@/components/ui/HeroBanner";
+import { PhotoStrip } from "@/components/ui/PhotoStrip";
 import { CTABand } from "@/components/sections/CTABand";
 import { caseStudies, caseStudyBySlug } from "@/data/cases";
 import { caseStudyDetailBySlug } from "@/data/case-details";
+import { caseStudyPhotos } from "@/data/photos";
 
 export const dynamicParams = false;
 
@@ -50,6 +53,7 @@ export default function CaseStudyPage({
   if (!study || !detail) notFound();
 
   const related = caseStudies.filter((c) => c.slug !== study.slug).slice(0, 3);
+  const photos = caseStudyPhotos[params.slug] ?? [];
 
   return (
     <main id="main">
@@ -68,6 +72,20 @@ export default function CaseStudyPage({
           { label: study.statLabel, value: study.statValue },
         ]}
       />
+
+      {/* Hero photograph from the engagement */}
+      {photos.length > 0 && (
+        <Section background="paper" rhythm="tight">
+          <HeroBanner
+            src={photos[0].src}
+            alt={photos[0].alt}
+            aspect="21/9"
+            caption={photos[0].caption}
+            meta={`${detail.partner} · ${detail.timeline}`}
+            priority
+          />
+        </Section>
+      )}
 
       {/* Scope + Outcomes */}
       <Section>
@@ -139,6 +157,22 @@ export default function CaseStudyPage({
           </Prose>
         </div>
       </Section>
+
+      {/* Photo strip from the engagement */}
+      {photos.length > 1 && (
+        <Section>
+          <div className="mb-8">
+            <p className="font-mono text-eyebrow uppercase text-maroon">
+              <span className="mr-3 inline-block h-px w-8 align-middle bg-maroon" />
+              Photographs from this engagement
+            </p>
+            <h2 className="mt-3 max-w-2xl font-display text-display-md font-light leading-[1.05] tracking-tight text-ink [&_em]:font-normal [&_em]:italic [&_em]:text-maroon">
+              On <em>the workshop floor</em>.
+            </h2>
+          </div>
+          <PhotoStrip photos={photos.slice(1)} cols={4} />
+        </Section>
+      )}
 
       {/* Related */}
       <Section>

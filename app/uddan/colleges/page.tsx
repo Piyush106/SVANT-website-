@@ -8,9 +8,12 @@ import { SectionHead } from "@/components/ui/Aside";
 import { Prose } from "@/components/ui/Prose";
 import { CaseCard } from "@/components/ui/CaseCard";
 import { LogoGrid, ProsePartnerList } from "@/components/ui/LogoTile";
+import { HeroBanner } from "@/components/ui/HeroBanner";
 import { CTABand } from "@/components/sections/CTABand";
+import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import { caseStudyBySlug } from "@/data/cases";
 import { partnersByCategory } from "@/data/partners";
+import { collegesWorkshopStrip, usdpCreative } from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "USDP — UDDAN Skill Development Programme",
@@ -43,6 +46,18 @@ export default function USDPPage() {
           },
         ]}
       />
+
+      {/* USDP brand creative */}
+      <Section background="paper" rhythm="tight">
+        <HeroBanner
+          src={usdpCreative.src}
+          alt={usdpCreative.alt}
+          aspect="16/9"
+          caption={usdpCreative.caption}
+          meta="College programme · 2017-onward"
+          priority
+        />
+      </Section>
 
       <Section>
         <div className="grid gap-14 md:grid-cols-[1fr_1.4fr] md:gap-20">
@@ -155,6 +170,16 @@ export default function USDPPage() {
         <LogoGrid partners={colleges} />
         <ProsePartnerList partners={colleges} className="mt-8" />
       </Section>
+
+      <FieldNotesBand
+        photos={collegesWorkshopStrip}
+        title={
+          <>
+            College sessions <em>in delivery</em>.
+          </>
+        }
+        aside="Photographs from USDP engagements — career counselling, women empowerment workshops, sector-specific cohort exercises."
+      />
 
       <CTABand
         eyebrow="Bring USDP to your campus"

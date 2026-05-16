@@ -8,9 +8,16 @@ import { Aside, SectionHead } from "@/components/ui/Aside";
 import { Prose } from "@/components/ui/Prose";
 import { CaseCard } from "@/components/ui/CaseCard";
 import { LogoGrid, ProsePartnerList } from "@/components/ui/LogoTile";
+import { HeroBanner } from "@/components/ui/HeroBanner";
 import { CTABand } from "@/components/sections/CTABand";
+import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import { caseStudyBySlug } from "@/data/cases";
 import { partnersByCategory } from "@/data/partners";
+import {
+  schoolsWorkshopStrip,
+  teachersPsychometricCreative,
+  usbpCreative,
+} from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "USBP — UDDAN School Booster Package",
@@ -40,6 +47,27 @@ export default function USBPPage() {
           { label: "Anchor outcome", value: "Army Public School Gorakhpur · AIR 158" },
         ]}
       />
+
+      {/* USBP brand creative */}
+      <Section background="paper" rhythm="tight">
+        <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+          <HeroBanner
+            src={usbpCreative.src}
+            alt={usbpCreative.alt}
+            aspect="4/3"
+            caption={usbpCreative.caption}
+            meta="School programme · 2017-onward"
+            priority
+          />
+          <HeroBanner
+            src={teachersPsychometricCreative.src}
+            alt={teachersPsychometricCreative.alt}
+            aspect="4/3"
+            caption={teachersPsychometricCreative.caption}
+            meta="Teacher development module"
+          />
+        </div>
+      </Section>
 
       {/* What USBP includes */}
       <Section>
@@ -157,6 +185,17 @@ export default function USBPPage() {
         <LogoGrid partners={schools} />
         <ProsePartnerList partners={schools} className="mt-8" />
       </Section>
+
+      <FieldNotesBand
+        photos={schoolsWorkshopStrip}
+        background="paper-warm"
+        title={
+          <>
+            School sessions <em>in delivery</em>.
+          </>
+        }
+        aside="Photographs from documented USBP engagements across UP-East schools — classroom workshops, psychometric assessments, and teacher training."
+      />
 
       <CTABand
         eyebrow="Bring USBP to your school"

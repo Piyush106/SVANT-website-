@@ -10,7 +10,15 @@ import { Prose } from "@/components/ui/Prose";
 import { TimelineSection } from "@/components/sections/TimelineSection";
 import { FoundersSection } from "@/components/sections/FoundersSection";
 import { CTABand } from "@/components/sections/CTABand";
+import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
+import { HeroBanner } from "@/components/ui/HeroBanner";
+import { PhotoStrip } from "@/components/ui/PhotoStrip";
 import { timeline } from "@/data/timeline";
+import {
+  aboutContemporaryStrip,
+  aboutJourneyStrip,
+  pageHeroImages,
+} from "@/data/photos";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -53,6 +61,18 @@ export default function AboutPage() {
           },
         ]}
       />
+
+      {/* Hero photograph */}
+      <Section background="paper" rhythm="tight">
+        <HeroBanner
+          src={pageHeroImages.about}
+          alt="SVANT India · fifteen years of editorial trust"
+          aspect="21/9"
+          caption="The SVANT trust · across UP-East, Bihar, Jharkhand, Rajasthan, Delhi-NCR and South India"
+          meta="Estd. 2010 · 8 states · 22,000+ trained"
+          priority
+        />
+      </Section>
 
       {/* Founding intent */}
       <Section background="paper-warm">
@@ -136,6 +156,28 @@ export default function AboutPage() {
       </Section>
 
       <TimelineSection entries={timeline} />
+
+      {/* Legacy journey photos */}
+      <Section background="paper">
+        <div className="grid gap-10 md:grid-cols-[1fr_1.5fr] md:gap-16">
+          <div>
+            <p className="font-mono text-eyebrow uppercase text-maroon">
+              <span className="mr-3 inline-block h-px w-8 align-middle bg-maroon" />
+              Pre-UDDAN journey · 2010-2015
+            </p>
+            <h2 className="mt-3 max-w-xl font-display text-display-md font-light leading-[1.05] tracking-tight text-ink [&_em]:font-normal [&_em]:italic [&_em]:text-maroon">
+              Five years of <em>quiet groundwork</em> before UDDAN launched.
+            </h2>
+            <p className="mt-5 max-w-md font-body text-base leading-relaxed text-ink-soft">
+              Before December 2016, the Trust ran campus audits (SVANT Campus
+              360 Degree, launched Christmas Day 2012), met humanitarian-day
+              panels (TOI, August 2013), and built the field network that
+              UDDAN would later scale through.
+            </p>
+          </div>
+          <PhotoStrip photos={aboutJourneyStrip} cols={4} aspect="3/4" />
+        </div>
+      </Section>
 
       <FoundersSection />
 
@@ -259,6 +301,18 @@ export default function AboutPage() {
           </ul>
         </Container>
       </Section>
+
+      <FieldNotesBand
+        photos={aboutContemporaryStrip}
+        background="paper-warm"
+        eyebrow="The trust at work"
+        title={
+          <>
+            Sessions from <em>2017 onward</em>.
+          </>
+        }
+        aside="Contemporary photographs from UDDAN delivery — schools, colleges, PSUs, government departments and community settings."
+      />
 
       <CTABand
         eyebrow="Want to work with us?"

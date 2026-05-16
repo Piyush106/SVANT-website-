@@ -8,8 +8,11 @@ import { SectionHead } from "@/components/ui/Aside";
 import { Prose } from "@/components/ui/Prose";
 import { Button } from "@/components/ui/Button";
 import { CaseCard } from "@/components/ui/CaseCard";
+import { HeroBanner } from "@/components/ui/HeroBanner";
 import { CTABand } from "@/components/sections/CTABand";
+import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import { caseStudyBySlug } from "@/data/cases";
+import { pageHeroImages, utthanHealthcareStrip } from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "UTTHAN — Women Empowerment & Health",
@@ -66,6 +69,18 @@ export default function UtthanPage() {
           { label: "Anchor cases", value: "BCAS Delhi University · Gurjar Society 2018" },
         ]}
       />
+
+      {/* UTTHAN hero */}
+      <Section background="paper" rhythm="tight">
+        <HeroBanner
+          src={pageHeroImages.utthan}
+          alt="UTTHAN · Women Empowerment and Health Management"
+          aspect="21/9"
+          caption="UTTHAN · women + health"
+          meta="6 activity streams · UP-East, Bihar, Rajasthan"
+          priority
+        />
+      </Section>
 
       <Section>
         <div className="grid gap-14 md:grid-cols-[1fr_1.4fr] md:gap-20">
@@ -174,6 +189,17 @@ export default function UtthanPage() {
             ))}
         </div>
       </Section>
+
+      <FieldNotesBand
+        photos={utthanHealthcareStrip}
+        eyebrow="UTTHAN · in the field"
+        title={
+          <>
+            Healthcare camps, community workshops, <em>field sessions</em>.
+          </>
+        }
+        aside="From RS Hospital Dullahpur to community workshops across UP-East — photographs from the UTTHAN field network."
+      />
 
       <CTABand
         eyebrow="Partner with UTTHAN"

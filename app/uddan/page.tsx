@@ -9,8 +9,11 @@ import { Prose } from "@/components/ui/Prose";
 import { CaseCard } from "@/components/ui/CaseCard";
 import { ImpactBand } from "@/components/sections/ImpactBand";
 import { CTABand } from "@/components/sections/CTABand";
+import { HeroBanner } from "@/components/ui/HeroBanner";
+import { PhotoGallery } from "@/components/ui/PhotoGallery";
 import { caseStudies } from "@/data/cases";
 import { homepageImpactStats, impactPageAdditional } from "@/data/impact";
+import { uddanCreative, uddanWorkshopGallery } from "@/data/photos";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
@@ -79,6 +82,18 @@ export default function UddanPage() {
           { label: "Government partners", value: "12+" },
         ]}
       />
+
+      {/* UDDAN brand creative */}
+      <Section background="paper" rhythm="tight">
+        <HeroBanner
+          src={uddanCreative.src}
+          alt={uddanCreative.alt}
+          aspect="16/9"
+          caption={uddanCreative.caption}
+          meta="Project creative · 2017-onward"
+          priority
+        />
+      </Section>
 
       {/* What UDDAN is */}
       <Section>
@@ -221,6 +236,20 @@ export default function UddanPage() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      {/* Workshop gallery */}
+      <Section background="paper-warm">
+        <div className="mb-10">
+          <p className="font-mono text-eyebrow uppercase text-maroon">
+            <span className="mr-3 inline-block h-px w-8 align-middle bg-maroon" />
+            From the workshop floor
+          </p>
+          <h2 className="mt-3 max-w-2xl font-display text-display-md font-light leading-[1.05] tracking-tight text-ink [&_em]:font-normal [&_em]:italic [&_em]:text-maroon">
+            Eight photographs. <em>Eight engagements</em>.
+          </h2>
+        </div>
+        <PhotoGallery photos={uddanWorkshopGallery} />
       </Section>
 
       {/* Impact specific to UDDAN */}

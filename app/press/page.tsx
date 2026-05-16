@@ -6,8 +6,10 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Aside, SectionHead } from "@/components/ui/Aside";
 import { AwardsGrid } from "@/components/ui/AwardBadge";
+import { PhotoStrip } from "@/components/ui/PhotoStrip";
 import { CTABand } from "@/components/sections/CTABand";
 import { awards } from "@/data/awards";
+import { pressClippingsStrip } from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "Press, Awards & Recognition",
@@ -86,6 +88,28 @@ export default function PressPage() {
           </Aside>
         </SectionHead>
         <AwardsGrid awards={awards} className="mt-4" />
+      </Section>
+
+      {/* News clippings gallery */}
+      <Section>
+        <SectionHead>
+          <div>
+            <Eyebrow>News clippings · SVANT archive</Eyebrow>
+            <SectionTitle size="md" className="mt-3">
+              Six clippings from the <em>SVANT press archive</em>.
+            </SectionTitle>
+          </div>
+          <Aside>
+            Newspaper coverage of UDDAN and SVANT programmes — scanned from
+            the trust&rsquo;s physical archive.
+          </Aside>
+        </SectionHead>
+        <PhotoStrip
+          photos={pressClippingsStrip}
+          aspect="1/1"
+          cols={3}
+          className="mt-4"
+        />
       </Section>
 
       {/* Press mentions */}
