@@ -1,5 +1,6 @@
 import { EditorialHero } from "@/components/sections/EditorialHero";
 import { TrustMarquee } from "@/components/sections/TrustMarquee";
+import { LogoWall } from "@/components/sections/LogoWall";
 import { PersonaNavigator } from "@/components/sections/PersonaNavigator";
 import { ProjectsStack } from "@/components/sections/ProjectsStack";
 import { ImpactBand } from "@/components/sections/ImpactBand";
@@ -13,33 +14,36 @@ import { CTABand } from "@/components/sections/CTABand";
 import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import { homepageImpactStats } from "@/data/impact";
 import { timeline } from "@/data/timeline";
-import { homepageWorkshopStrip } from "@/data/photos";
+import { trusteesAtWorkPhotos } from "@/data/photos";
 
 /**
  * SVANT India homepage — full editorial composition.
- * Sections in order: Hero → Trust marquee → Persona navigator →
- * Three projects → Impact (dark) → Founders → Timeline → Clients →
- * Case studies (dark maroon) → Awards → Insights → CTA.
+ * Hero → Trust marquee → LogoWall → Persona navigator → Three projects →
+ * Trustees-at-work band → Impact (dark) → Founders → Timeline →
+ * Clients → Case studies (dark maroon) → Awards → Insights → CTA.
  */
 export default function HomePage() {
   return (
     <main id="main">
       <EditorialHero />
       <TrustMarquee />
+      <LogoWall />
       <PersonaNavigator />
       <ProjectsStack />
+      <FieldNotesBand
+        photos={trusteesAtWorkPhotos}
+        background="paper"
+        eyebrow="The trust at work"
+        title={
+          <>
+            Six photographs. <em>Six engagements</em>. The same method.
+          </>
+        }
+        aside="The work shows up the same way whether it's a CBSE school in Gorakhpur, a Coal India training institute in Ranchi, or a Delhi University women's empowerment workshop."
+      />
       <ImpactBand stats={homepageImpactStats} />
       <FoundersSection />
       <TimelineSection entries={timeline} />
-      <FieldNotesBand
-        photos={homepageWorkshopStrip}
-        title={
-          <>
-            What 22,000+ <em>actually looks like</em>.
-          </>
-        }
-        aside="Real sessions, real photographs — from school classrooms, college halls, PSU training rooms, and rural community centres across UP-East, Bihar, Jharkhand, Delhi and Rajasthan."
-      />
       <ClientsDirectory />
       <CaseStudiesBand />
       <AwardsBand />

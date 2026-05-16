@@ -11,9 +11,18 @@ import { ImpactBand } from "@/components/sections/ImpactBand";
 import { CTABand } from "@/components/sections/CTABand";
 import { HeroBanner } from "@/components/ui/HeroBanner";
 import { PhotoGallery } from "@/components/ui/PhotoGallery";
+import { BrandCreativeTile } from "@/components/ui/BrandCreativeTile";
 import { caseStudies } from "@/data/cases";
 import { homepageImpactStats, impactPageAdditional } from "@/data/impact";
-import { uddanCreative, uddanWorkshopGallery } from "@/data/photos";
+import {
+  caseCardThumbnails,
+  uddanCreative,
+  uddanWorkshopGallery,
+  usbpCreative,
+  usdpCreative,
+  ucmpCreative,
+  upcatCreative,
+} from "@/data/photos";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
@@ -149,39 +158,30 @@ export default function UddanPage() {
           </Aside>
         </SectionHead>
 
-        <div className="mt-4 grid gap-6 md:grid-cols-2">
-          {programmes.map((p) => (
-            <Link
-              key={p.code}
-              href={p.href}
-              className="group flex h-full flex-col border border-line bg-paper p-8 transition-all duration-500 ease-editorial hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(26,24,20,0.18)]"
-            >
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-terracotta">
-                {p.audience}
-              </p>
-              <h3 className="mt-3 font-display text-[40px] font-light leading-none tracking-tight text-maroon">
-                {p.code}
-              </h3>
-              <p className="mt-2 font-display text-[18px] italic text-ink-soft">
-                {p.name}
-              </p>
-              <p className="mt-5 flex-1 font-body text-[15px] leading-relaxed text-ink-soft">
-                {p.description}
-              </p>
-              <p className="mt-5 border-t border-line pt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-mute">
-                {p.facts}
-              </p>
-              <span className="mt-5 inline-flex items-center gap-2 self-start border-b border-ink pb-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink">
-                Open {p.code}
-                <span
-                  aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                >
-                  →
-                </span>
-              </span>
-            </Link>
-          ))}
+        <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {programmes.map((p) => {
+            const creative =
+              p.code === "USBP"
+                ? usbpCreative
+                : p.code === "USDP"
+                  ? usdpCreative
+                  : p.code === "UCMP"
+                    ? ucmpCreative
+                    : upcatCreative;
+            return (
+              <BrandCreativeTile
+                key={p.code}
+                src={creative.src}
+                alt={creative.alt}
+                code={p.code}
+                title={p.name}
+                audience={p.audience}
+                description={p.description}
+                facts={p.facts}
+                href={p.href}
+              />
+            );
+          })}
         </div>
       </Section>
 
@@ -279,9 +279,17 @@ export default function UddanPage() {
         </SectionHead>
 
         <div className="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {caseStudies.map((c) => (
-            <CaseCard key={c.slug} study={c} />
-          ))}
+          {caseStudies.map((c) => {
+            const thumb = caseCardThumbnails[c.slug];
+            return (
+              <CaseCard
+                key={c.slug}
+                study={c}
+                imageSrc={thumb?.src}
+                imageAlt={thumb?.alt}
+              />
+            );
+          })}
         </div>
       </Section>
 

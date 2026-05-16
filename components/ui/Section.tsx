@@ -30,9 +30,9 @@ const bgClass: Record<SectionBackground, string> = {
 };
 
 const rhythmClass: Record<SectionRhythm, string> = {
-  tight: "py-16 md:py-20",
-  normal: "py-20 md:py-32",
-  loose: "py-24 md:py-40",
+  tight: "py-10 md:py-14",
+  normal: "py-14 md:py-20",
+  loose: "py-18 md:py-24",
 };
 
 /**

@@ -14,6 +14,7 @@ import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import { caseStudyBySlug } from "@/data/cases";
 import { partnersByCategory } from "@/data/partners";
 import {
+  caseCardThumbnails,
   schoolsWorkshopStrip,
   teachersPsychometricCreative,
   usbpCreative,
@@ -146,7 +147,12 @@ export default function USBPPage() {
 
           <div className="mt-4 grid gap-12 md:grid-cols-[1fr_1.5fr]">
             <div>
-              <CaseCard study={armyCase} inverted />
+              <CaseCard
+                study={armyCase}
+                inverted
+                imageSrc={caseCardThumbnails[armyCase.slug]?.src}
+                imageAlt={caseCardThumbnails[armyCase.slug]?.alt}
+              />
             </div>
             <Prose inverted lead>
               <p>

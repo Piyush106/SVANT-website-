@@ -15,7 +15,7 @@ import { PhotoStrip } from "@/components/ui/PhotoStrip";
 import { CTABand } from "@/components/sections/CTABand";
 import { caseStudies, caseStudyBySlug } from "@/data/cases";
 import { caseStudyDetailBySlug } from "@/data/case-details";
-import { caseStudyPhotos } from "@/data/photos";
+import { caseCardThumbnails, caseStudyPhotos } from "@/data/photos";
 
 export const dynamicParams = false;
 
@@ -192,9 +192,17 @@ export default function CaseStudyPage({
         </SectionHead>
 
         <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {related.map((c) => (
-            <CaseCard key={c.slug} study={c} />
-          ))}
+          {related.map((c) => {
+            const thumb = caseCardThumbnails[c.slug];
+            return (
+              <CaseCard
+                key={c.slug}
+                study={c}
+                imageSrc={thumb?.src}
+                imageAlt={thumb?.alt}
+              />
+            );
+          })}
         </div>
       </Section>
 

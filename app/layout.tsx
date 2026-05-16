@@ -79,7 +79,7 @@ export default function RootLayout({
         jetBrainsMono.variable,
       )}
     >
-      <body className="paper-texture">
+      <body>
         <a href="#main" className="skip-link">
           Skip to main content
         </a>

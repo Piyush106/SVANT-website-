@@ -12,7 +12,11 @@ import { HeroBanner } from "@/components/ui/HeroBanner";
 import { CTABand } from "@/components/sections/CTABand";
 import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import { caseStudyBySlug } from "@/data/cases";
-import { pageHeroImages, utthanHealthcareStrip } from "@/data/photos";
+import {
+  caseCardThumbnails,
+  pageHeroImages,
+  utthanHealthcareStrip,
+} from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "UTTHAN — Women Empowerment & Health",
@@ -184,9 +188,17 @@ export default function UtthanPage() {
         <div className="mt-4 grid gap-6 md:grid-cols-2">
           {[bcasCase, ladoCase]
             .filter((c): c is NonNullable<typeof c> => Boolean(c))
-            .map((c) => (
-              <CaseCard key={c.slug} study={c} />
-            ))}
+            .map((c) => {
+              const thumb = caseCardThumbnails[c.slug];
+              return (
+                <CaseCard
+                  key={c.slug}
+                  study={c}
+                  imageSrc={thumb?.src}
+                  imageAlt={thumb?.alt}
+                />
+              );
+            })}
         </div>
       </Section>
 

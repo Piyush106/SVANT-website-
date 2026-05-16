@@ -51,7 +51,7 @@ export function SectionHead({
   return (
     <div
       className={cn(
-        "mb-12 flex flex-wrap justify-between gap-x-16 gap-y-6 md:mb-16",
+        "mb-8 flex flex-wrap justify-between gap-x-16 gap-y-5 md:mb-12",
         align === "baseline" ? "items-baseline" : "items-end",
         className,
       )}

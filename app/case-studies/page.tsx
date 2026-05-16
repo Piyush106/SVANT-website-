@@ -5,6 +5,7 @@ import { Section } from "@/components/ui/Section";
 import { CaseCard } from "@/components/ui/CaseCard";
 import { CTABand } from "@/components/sections/CTABand";
 import { caseStudies } from "@/data/cases";
+import { caseCardThumbnails } from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "Case Studies",
@@ -34,9 +35,17 @@ export default function CaseStudiesPage() {
 
       <Section>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {caseStudies.map((c) => (
-            <CaseCard key={c.slug} study={c} />
-          ))}
+          {caseStudies.map((c) => {
+            const thumb = caseCardThumbnails[c.slug];
+            return (
+              <CaseCard
+                key={c.slug}
+                study={c}
+                imageSrc={thumb?.src}
+                imageAlt={thumb?.alt}
+              />
+            );
+          })}
         </div>
       </Section>
 

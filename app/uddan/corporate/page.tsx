@@ -13,7 +13,11 @@ import { CTABand } from "@/components/sections/CTABand";
 import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import { caseStudyBySlug } from "@/data/cases";
 import { partnersByCategory } from "@/data/partners";
-import { corporateWorkshopStrip, ucmpCreative } from "@/data/photos";
+import {
+  caseCardThumbnails,
+  corporateWorkshopStrip,
+  ucmpCreative,
+} from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "UCMP — UDDAN Corporate Mentorship Programme",
@@ -148,9 +152,17 @@ export default function UCMPPage() {
         <div className="mt-4 grid gap-6 md:grid-cols-3">
           {[iicmCase, gallanttCase, ippbCase]
             .filter((c): c is NonNullable<typeof c> => Boolean(c))
-            .map((c) => (
-              <CaseCard key={c.slug} study={c} />
-            ))}
+            .map((c) => {
+              const thumb = caseCardThumbnails[c.slug];
+              return (
+                <CaseCard
+                  key={c.slug}
+                  study={c}
+                  imageSrc={thumb?.src}
+                  imageAlt={thumb?.alt}
+                />
+              );
+            })}
         </div>
       </Section>
 

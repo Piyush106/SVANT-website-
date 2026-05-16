@@ -453,3 +453,78 @@ export const pageHeroImages = {
   pehchan: "/hero/news_bg.jpg",
   home: "/hero/home3.jpg",
 };
+
+// ─── ProjectCard backdrop photos (homepage projects stack) ──────────────
+export const projectCardImages = {
+  uddan: {
+    src: "/images/events/IMG_20180611_141049.jpg",
+    alt: "UDDAN workshop in session",
+  },
+  utthan: {
+    src: "/images/events/IMG_20190224_161932.jpg",
+    alt: "UTTHAN community session",
+  },
+  pehchan: {
+    src: "/images/events/IMG_20181103_094030.jpg",
+    alt: "PEHCHAN field activity",
+  },
+};
+
+// ─── PersonaCard backdrops (homepage persona navigator) ─────────────────
+export const personaCardImages = {
+  school: {
+    src: "/images/events/IMG_20180430_100535.jpg",
+    alt: "Classroom workshop",
+  },
+  college: {
+    src: "/images/events/IMG_20190330_114327.jpg",
+    alt: "College cohort exercise",
+  },
+  corporate: {
+    src: "/images/events/IMG_20170808_132612.jpg",
+    alt: "PSU training session",
+  },
+  parent: {
+    src: "/images/events/20170112_134214.jpg",
+    alt: "Career counselling session",
+  },
+};
+
+// ─── CaseCard thumbnails — one per slug, matched by engagement context ──
+export const caseCardThumbnails: Record<string, { src: string; alt: string }> =
+  {
+    "iicm-coal-india": {
+      src: "/images/events/IMG_20170808_132612.jpg",
+      alt: "IICM Ranchi · Coal India training",
+    },
+    "army-public-school-gorakhpur": {
+      src: "/images/events/IMG_20180430_112821.jpg",
+      alt: "Army Public School, Gorakhpur",
+    },
+    "bhaskaracharya-college-du": {
+      src: "/images/events/IMG_20190224_161932.jpg",
+      alt: "Bhaskaracharya College, Dwarka",
+    },
+    "gallantt-ispat-2025": {
+      src: "/images/events/IMG_20180924_123818.jpg",
+      alt: "Gallantt Ispat leadership workshop",
+    },
+    "india-post-payments-bank": {
+      src: "/images/events/23rd-Dec2017-Critical-Thinking.jpg",
+      alt: "India Post Payments Bank · Critical Thinking",
+    },
+    "lado-rural-women": {
+      src: "/images/events/IMG-20190406-WA0014.jpg",
+      alt: "LADO rural community engagement",
+    },
+  };
+
+// ─── Trustees-at-work band photos (homepage, between projects and impact) ─
+export const trusteesAtWorkPhotos: StripPhoto[] = [
+  heroPhotos.workshop2018Jun,
+  heroPhotos.workshop2018Sep,
+  heroPhotos.criticalThinking2017,
+  heroPhotos.workshop2019Feb,
+  heroPhotos.workshop2019MarA,
+  heroPhotos.workshop2017Jan,
+];

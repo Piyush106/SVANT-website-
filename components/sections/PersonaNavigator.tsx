@@ -3,9 +3,10 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Aside, SectionHead } from "@/components/ui/Aside";
 import { PersonaCard } from "@/components/ui/PersonaCard";
+import { personaCardImages } from "@/data/photos";
 
 /**
- * "Who are you?" — homepage persona navigator. Four cards in a row.
+ * "Who are you?" — homepage persona navigator. Four photo-backed cards.
  */
 export function PersonaNavigator() {
   return (
@@ -23,7 +24,7 @@ export function PersonaNavigator() {
         </Aside>
       </SectionHead>
 
-      <div className="grid border-y border-ink sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid border-y border-ink/80 sm:grid-cols-2 lg:grid-cols-4">
         <PersonaCard
           kind="school"
           num="01 / 04"
@@ -31,6 +32,8 @@ export function PersonaNavigator() {
           description="Teacher training under NEP 2020, psychometric assessments, classroom management, career counselling. Over 21 schools have transformed with USBP."
           href="/uddan/schools"
           ctaLabel="Explore USBP"
+          imageSrc={personaCardImages.school.src}
+          imageAlt={personaCardImages.school.alt}
         />
         <PersonaCard
           kind="college"
@@ -39,6 +42,8 @@ export function PersonaNavigator() {
           description="UPCAT career assessment, incubation centres, MDPs, paid internships, placement support. Engagements with IIT Madras, DU and Poornima."
           href="/uddan/colleges"
           ctaLabel="Explore USDP"
+          imageSrc={personaCardImages.college.src}
+          imageAlt={personaCardImages.college.alt}
         />
         <PersonaCard
           kind="corporate"
@@ -47,6 +52,8 @@ export function PersonaNavigator() {
           description="UCMP — 5-step behavioural training, BPR, psychometrics. Repeat partner with IICM (Coal India), EIL, TCIL, BHEL, India Post, Gallantt Ispat."
           href="/uddan/corporate"
           ctaLabel="Explore UCMP"
+          imageSrc={personaCardImages.corporate.src}
+          imageAlt={personaCardImages.corporate.alt}
         />
         <PersonaCard
           kind="parent"
@@ -55,6 +62,8 @@ export function PersonaNavigator() {
           description="20-minute UPCAT personality test maps your child to 300+ career options. Counselling by PhD-IIT Kanpur psychologist with 30 years of practice."
           href="/uddan/upcat"
           ctaLabel="Book UPCAT"
+          imageSrc={personaCardImages.parent.src}
+          imageAlt={personaCardImages.parent.alt}
         />
       </div>
     </Section>

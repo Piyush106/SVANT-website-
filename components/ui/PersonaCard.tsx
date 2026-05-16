@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
@@ -10,6 +11,9 @@ interface PersonaCardProps {
   href: string;
   ctaLabel: string;
   kind: PersonaKind;
+  /** Optional photo backdrop. */
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 const icons: Record<PersonaKind, React.ReactElement> = {
@@ -48,7 +52,8 @@ const icons: Record<PersonaKind, React.ReactElement> = {
 };
 
 /**
- * One of the four "Who are you?" persona-navigator cards.
+ * "Who are you?" persona card. With image: photo banner + content below.
+ * Without image: text-only card with icon.
  */
 export function PersonaCard({
   num,
@@ -57,36 +62,71 @@ export function PersonaCard({
   href,
   ctaLabel,
   kind,
+  imageSrc,
+  imageAlt,
 }: PersonaCardProps) {
   return (
     <Link
       href={href}
       className={cn(
-        "group block h-full px-7 py-8 transition-colors duration-500 ease-editorial",
+        "group flex h-full flex-col overflow-hidden bg-paper transition-colors duration-500 ease-editorial",
         "border-r border-line last:border-r-0 hover:bg-paper-warm",
       )}
     >
-      <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-mute">
-        {num}
-      </div>
-      <div className="mt-5 text-maroon">
-        <span className="block size-9">{icons[kind]}</span>
-      </div>
-      <h3 className="mt-4 font-display text-[26px] leading-tight text-ink">
-        {title}
-      </h3>
-      <p className="mt-3 font-body text-[14px] leading-relaxed text-ink-soft">
-        {description}
-      </p>
-      <span className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-terracotta">
-        {ctaLabel}
-        <span
-          aria-hidden="true"
-          className="transition-transform duration-300 group-hover:translate-x-1.5"
+      {imageSrc && (
+        <div className="relative aspect-[4/3] w-full overflow-hidden">
+          <Image
+            src={imageSrc}
+            alt={imageAlt ?? title}
+            fill
+            sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
+            unoptimized
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"
+          />
+          <div className="absolute left-5 top-4 font-mono text-[10px] uppercase tracking-[0.2em] text-paper">
+            {num}
+          </div>
+          <div className="absolute bottom-4 left-5 size-9 text-paper">
+            {icons[kind]}
+          </div>
+        </div>
+      )}
+      <div className="flex flex-1 flex-col px-7 py-6">
+        {!imageSrc && (
+          <>
+            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-mute">
+              {num}
+            </div>
+            <div className="mt-5 text-maroon">
+              <span className="block size-9">{icons[kind]}</span>
+            </div>
+          </>
+        )}
+        <h3
+          className={cn(
+            "font-display text-[22px] leading-tight text-ink",
+            imageSrc ? "mt-0" : "mt-4",
+          )}
         >
-          →
+          {title}
+        </h3>
+        <p className="mt-3 flex-1 font-body text-[14px] leading-relaxed text-ink-soft">
+          {description}
+        </p>
+        <span className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-terracotta self-start">
+          {ctaLabel}
+          <span
+            aria-hidden="true"
+            className="transition-transform duration-300 group-hover:translate-x-1.5"
+          >
+            →
+          </span>
         </span>
-      </span>
+      </div>
     </Link>
   );
 }

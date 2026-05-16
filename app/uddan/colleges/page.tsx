@@ -13,7 +13,11 @@ import { CTABand } from "@/components/sections/CTABand";
 import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import { caseStudyBySlug } from "@/data/cases";
 import { partnersByCategory } from "@/data/partners";
-import { collegesWorkshopStrip, usdpCreative } from "@/data/photos";
+import {
+  caseCardThumbnails,
+  collegesWorkshopStrip,
+  usdpCreative,
+} from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "USDP — UDDAN Skill Development Programme",
@@ -138,7 +142,11 @@ export default function USDPPage() {
           </SectionHead>
 
           <div className="mt-4 grid gap-12 md:grid-cols-[1fr_1.5fr]">
-            <CaseCard study={bcasCase} />
+            <CaseCard
+              study={bcasCase}
+              imageSrc={caseCardThumbnails[bcasCase.slug]?.src}
+              imageAlt={caseCardThumbnails[bcasCase.slug]?.alt}
+            />
             <Prose lead>
               <p>
                 The engagement began with a one-day Women Empowerment Workshop

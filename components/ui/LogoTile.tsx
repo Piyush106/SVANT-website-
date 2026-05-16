@@ -22,18 +22,21 @@ export function LogoTile({ partner, className }: LogoTileProps) {
 
   const inner = (
     <>
-      <div className="flex h-12 w-full items-center justify-center">
+      <div className="flex h-16 w-full items-center justify-center">
         <Image
           src={partner.logoSrc}
           alt={partner.name}
-          width={160}
-          height={56}
-          className="max-h-12 w-auto object-contain transition-[filter,opacity] duration-300 ease-editorial"
+          width={200}
+          height={80}
+          className="max-h-16 w-auto object-contain"
           unoptimized
         />
       </div>
+      <p className="mt-3 line-clamp-2 text-center font-mono text-[10px] uppercase leading-tight tracking-[0.14em] text-mute">
+        {partner.shortName ?? partner.name}
+      </p>
       {partner.badge && (
-        <div className="mt-3 flex justify-center">
+        <div className="mt-2 flex justify-center">
           <Badge
             variant={
               partner.badge === "Navratna"
@@ -51,9 +54,8 @@ export function LogoTile({ partner, className }: LogoTileProps) {
   );
 
   const baseClasses = cn(
-    "group flex h-full flex-col justify-center border border-line bg-paper p-5 transition-colors duration-300 ease-editorial hover:bg-paper-warm",
-    "[&_img]:grayscale [&_img]:opacity-90 [&:hover_img]:grayscale-0 [&:hover_img]:opacity-100",
-    partner.featured && "border-maroon/40",
+    "group flex h-full flex-col justify-center border border-line bg-paper p-6 transition-all duration-300 ease-editorial hover:-translate-y-0.5 hover:border-maroon/30 hover:shadow-[0_12px_24px_-16px_rgba(26,24,20,0.18)]",
+    partner.featured && "border-maroon/50 bg-paper-warm",
     className,
   );
 
@@ -92,7 +94,7 @@ export function LogoGrid({ partners, className }: LogoGridProps) {
   return (
     <ul
       className={cn(
-        "grid gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5",
+        "grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5",
         className,
       )}
     >

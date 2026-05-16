@@ -3,6 +3,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Aside, SectionHead } from "@/components/ui/Aside";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { projectCardImages } from "@/data/photos";
 
 export function ProjectsStack() {
   return (
@@ -37,6 +38,8 @@ export function ProjectsStack() {
           ]}
           href="/uddan"
           cta="Enter UDDAN"
+          imageSrc={projectCardImages.uddan.src}
+          imageAlt={projectCardImages.uddan.alt}
         />
         <ProjectCard
           kind="utthan"
@@ -52,6 +55,8 @@ export function ProjectsStack() {
           ]}
           href="/utthan"
           cta="Enter UTTHAN"
+          imageSrc={projectCardImages.utthan.src}
+          imageAlt={projectCardImages.utthan.alt}
         />
         <ProjectCard
           kind="pehchan"
@@ -67,6 +72,8 @@ export function ProjectsStack() {
           ]}
           href="/pehchan"
           cta="Enter PEHCHAN"
+          imageSrc={projectCardImages.pehchan.src}
+          imageAlt={projectCardImages.pehchan.alt}
         />
       </div>
     </Section>

@@ -4,6 +4,7 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Aside, SectionHead } from "@/components/ui/Aside";
 import { CaseCard } from "@/components/ui/CaseCard";
 import { caseStudies } from "@/data/cases";
+import { caseCardThumbnails } from "@/data/photos";
 
 export function CaseStudiesBand() {
   return (
@@ -32,9 +33,18 @@ export function CaseStudiesBand() {
       </SectionHead>
 
       <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {caseStudies.map((c) => (
-          <CaseCard key={c.slug} study={c} inverted />
-        ))}
+        {caseStudies.map((c) => {
+          const thumb = caseCardThumbnails[c.slug];
+          return (
+            <CaseCard
+              key={c.slug}
+              study={c}
+              inverted
+              imageSrc={thumb?.src}
+              imageAlt={thumb?.alt}
+            />
+          );
+        })}
       </div>
     </Section>
   );

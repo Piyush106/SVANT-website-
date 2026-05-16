@@ -10,7 +10,7 @@ import { CaseCard } from "@/components/ui/CaseCard";
 import { CTABand } from "@/components/sections/CTABand";
 import { FieldNotesBand } from "@/components/sections/FieldNotesBand";
 import { caseStudyBySlug } from "@/data/cases";
-import { ladoStrip } from "@/data/photos";
+import { caseCardThumbnails, ladoStrip } from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "LADO — Rural Women Self-Employment Initiative",
@@ -79,7 +79,11 @@ export default function LadoPage() {
             </SectionTitle>
             {ladoCase && (
               <div className="mt-8">
-                <CaseCard study={ladoCase} />
+                <CaseCard
+                  study={ladoCase}
+                  imageSrc={caseCardThumbnails[ladoCase.slug]?.src}
+                  imageAlt={caseCardThumbnails[ladoCase.slug]?.alt}
+                />
               </div>
             )}
           </div>

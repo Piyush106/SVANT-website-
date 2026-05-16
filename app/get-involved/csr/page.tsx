@@ -11,6 +11,7 @@ import { CaseCard } from "@/components/ui/CaseCard";
 import { CTABand } from "@/components/sections/CTABand";
 import { partnersByCategory } from "@/data/partners";
 import { caseStudies } from "@/data/cases";
+import { caseCardThumbnails } from "@/data/photos";
 
 export const metadata: Metadata = pageMetadata({
   title: "CSR Partnership",
@@ -136,9 +137,17 @@ export default function CSRPage() {
           </div>
         </SectionHead>
         <div className="mt-4 grid gap-6 md:grid-cols-3">
-          {csrCases.map((c) => (
-            <CaseCard key={c.slug} study={c} />
-          ))}
+          {csrCases.map((c) => {
+            const thumb = caseCardThumbnails[c.slug];
+            return (
+              <CaseCard
+                key={c.slug}
+                study={c}
+                imageSrc={thumb?.src}
+                imageAlt={thumb?.alt}
+              />
+            );
+          })}
         </div>
       </Section>
 
